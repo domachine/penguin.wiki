@@ -7,6 +7,9 @@
 * `mount(ctx, props, el)`
   * Called on the client
   * Should initialize `el`
+  * Can return an object with hooks
+    * `save()` - Is called before the page/object is saved (can update the state)
+    * `destroy()` - Is called before the object is destroyed
 
 * `ctx`
   Provides information and actions on the current page/object.
@@ -21,3 +24,9 @@
 
 * `el`
   The dom element the component is mounted on
+
+* Distinguish environments
+  * Check for *production (CDN)* environment
+    `if (process.env.PENGUIN_ENV === 'production') { ... }`
+  * Check for *development (Editing server)* environment
+    `if (process.env.PENGUIN_ENV === 'development') { ... }`
