@@ -30,4 +30,5 @@
   ```
 
 * Then push it over to heroku and have fun!
+
   `git push heroku master`
