@@ -26,7 +26,9 @@
   The dom element the component is mounted on
 
 * Distinguish environments
-  * Check for *production (CDN)* environment
+  * Check for **production (CDN)** environment
+
     `if (process.env.PENGUIN_ENV === 'production') { ... }`
-  * Check for *development (Editing server)* environment
+  * Check for **development (Editing server)** environment
+
     `if (process.env.PENGUIN_ENV === 'development') { ... }`
