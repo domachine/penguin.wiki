@@ -24,7 +24,7 @@
 * Use the following commands to create your app on heroku
 
   ```sh
-  curl https://gist.githubusercontent.com/domachine/1b06cd8f6da18ab80a8be615575b7cf3/raw/e2802e9189ee5a96405efdf2128fa0575087c8ea/create_website.sh | bash mywebsite`
+  curl https://gist.githubusercontent.com/domachine/1b06cd8f6da18ab80a8be615575b7cf3/raw/e2802e9189ee5a96405efdf2128fa0575087c8ea/create_website.sh | bash mywebsite
 
   # Follow the instructions by adding the printed ssh key as deployment key to your github repository.
   ```
