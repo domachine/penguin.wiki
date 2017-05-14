@@ -10,7 +10,7 @@
 * Fields
   * `localized` (boolean) - Specifies if the field is localized
 
-* Sample `mypage.json`
+## Sample `mypage.json`
 ```json
 {
   "keys": [
