@@ -41,4 +41,8 @@ The step above adds automatically a database, Redis and Postmark. Only the envir
 
 * You have to login into Postmark at least once to send emails.
 
-* Add users that are allowed to login like that: `heroku run bash -c 'node_modules/.bin/penguin-passwordless add_user --pg-url $DATABASE_URL --email some.email@example.com'`
+* Add users that are allowed to login: `heroku run bash -c 'node_modules/.bin/penguin-passwordless add_user --pg-url $DATABASE_URL --email some.email@example.com'`
+
+* Remove users that are allowed to login: `heroku run bash -c 'node_modules/.bin/penguin-passwordless remove_user --pg-url $DATABASE_URL --email some.email@example.com'`
+
+* List users that are allowed to login: `heroku run bash -c 'node_modules/.bin/penguin-passwordless list_users --pg-url $DATABASE_URL'`
