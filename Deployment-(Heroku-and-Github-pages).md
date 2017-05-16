@@ -39,7 +39,7 @@
 `DATABASE_URL`, `POSTMARK_API_KEY`, `URL`, `DATABASE_URL`, `REDIS_URL`, `COOKIE_SECRET`.
 The step above adds automatically a database, Redis and Postmark. Only the environment variable `COOKIE_SECRET` must be added manually
 
-* You have to login into Postmark at least once to send emails.
+* You have to login into Postmark at least once to send emails. They first allow only to send emails to your own email and it takes up to one workday for them to activate your full account (that you can send emails to other email addresses.
 
 * Add users that are allowed to login: `heroku run bash -c 'node_modules/.bin/penguin-passwordless add_user --pg-url $DATABASE_URL --email some.email@example.com'`
 
