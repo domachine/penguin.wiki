@@ -35,7 +35,7 @@
 
 ## FAQ
 
-* The `start.sh` files asumes the pressance of various variables. These are:
+* The `start.sh` files assumes the presence of various variables. These are:
 `DATABASE_URL`, `POSTMARK_API_KEY`, `URL`, `DATABASE_URL`, `REDIS_URL`, `COOKIE_SECRET`.
 The step above adds automatically a database, Redis and Postmark. Only the environment variable `COOKIE_SECRET` must be added manually
 
