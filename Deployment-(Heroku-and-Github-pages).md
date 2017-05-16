@@ -32,3 +32,13 @@
 * Then push it over to heroku and have fun!
 
   `git push heroku master`
+
+## FAQ
+
+* The `start.sh` files asumes the pressance of various variables. These are:
+`DATABASE_URL`, `POSTMARK_API_KEY`, `URL`, `DATABASE_URL`, `REDIS_URL`, `COOKIE_SECRET`.
+The step above adds automatically a database, Redis and Postmark. Only the environment variable `COOKIE_SECRET` must be added manually
+
+* You have to login into Postmark at least once to send emails.
+
+* Add users that are allowed to login like that: `heroku run bash -c 'node_modules/.bin/penguin-passwordless add_user --pg-url $DATABASE_URL --email some.email@example.com'`
