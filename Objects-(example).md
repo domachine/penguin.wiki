@@ -10,7 +10,7 @@ For this example we assume, the object is called `team`.
 
 ## Preconfig
 
-Before we start: We will save the objects not only as objects but will also create a global field that contains an array with the objects.
+Before we start: We will save the objects not only as objects but will also create a global field that contains an array with the objects. This means, we save the data redundant.
 
 So first make sure the field `teamMembers` is global:
 ```json
@@ -54,7 +54,7 @@ export function render () { return { replace: '' } }
 
 On the object page, we change the normal save button with this save button.
 
-```
+```javascript
 import find from 'lodash/fp/find'
 import { update } from 'penguin.js'
 
@@ -101,11 +101,50 @@ function saveGloabl ( ctx, props, el ) {
 
 export function render ( ctx, props ) { return { replace: '' } }
 
-```
+```javascript
 1. We use lodash (don't forget to `npm i -S lodash`).
 2. In addition to the default save button, here we also call `saveGloabl()`.
 3. We get the fields from the store.
 4. `teamMembers` is a global field. If it does not exist yet, we initialize it with an empty array.
 5. `image`, `name`, `content` and `url` are our object fields (from the current object). The one every team member has.
-6. We check if the id exists in the `teamMember` field. If it does not exists yet, we add it to the array, otherwise we update the element.
-7. In the render function we delete the button. So it won't exist in our production code and the mount code will not be included.
+6. We check if the id exists in the `teamMember` field. If it does not exists yet, we add it to the array, otherwise we update the element. The updated array is `newTeamMembers`.
+7. We dispatch an update function on the store. `fields.teamMembers` is overwritten with the updated array `newTeamMembers`.
+8. `ctx.save()` will now save the current data twice. Once in the object and once in the global field `teamMembers`.
+9. In the render function we delete the button. So it won't exist in our production code and the mount code will not be included.
+
+## Button to delete an object
+
+On the object page we show a delete button.
+
+```javascript
+import { update } from 'penguin.js'
+
+export function mount( ctx, props, el ) {
+  el.addEventListener( "click", e => {
+    e.preventDefault()
+
+    const id = window.location.pathname.split('/')[3]
+
+    const { store } = ctx
+    const { fields } = store.getState()
+
+    const newTeamMembers = (
+      fields.teamMembers.filter( m => m.id !== id )
+    )
+    
+    store.dispatch(update({ teamMembers: newTeamMembers }))
+
+    ctx.save( () => {
+      ctx.destroy( () => {
+        window.location.href = `/${ctx.language}/team`
+      })
+    })
+  })
+}
+
+export function render( ctx, props ) { return { replace: '' } }
+```
+
+1. We filter the `teamMembers` array for the current id and create a new array `newTeamMembers` without the matching element.
+2. In addition to the default save button, here we use a callback `ctx.destroy()`.
+3. We redirect to the team page.
