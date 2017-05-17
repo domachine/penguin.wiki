@@ -148,3 +148,30 @@ export function render( ctx, props ) { return { replace: '' } }
 1. We filter the `teamMembers` array for the current id and create a new array `newTeamMembers` without the matching element.
 2. In addition to the default save button, here we use a callback `ctx.destroy()`.
 3. We redirect to the team page.
+
+## List rendering the all objects
+
+Now we can write a component that renders a list with all existing team members.
+For this case it comes in handy, that we can write components in other languages than JS. Here we use pug.
+To activate pug, use the penguin-pug-transform. [For more info, check here.](https://github.com/domachine/penguin/wiki/Transforms)
+
+In this case, we would mount this component on an `ul` element.
+
+```pug
+unless (fields.teamMembers == null)
+  each m in fields.teamMembers
+    //- available variables: id, image, name, content
+    - var production = (process.env.PENGUIN_ENV === 'production')
+    
+    li
+      .team-member
+        span.tm-img(style=`background-image: url(${m.image}); background-size: cover;`)
+        strong !{m.name}
+      .member-info
+        p !{m.content}
+        unless (m.url === '' || m.url == null)
+          a.btn.btn-alt.btn-medium(href=m.url) Read more
+        unless production
+          a.btn.btn-alt.btn-medium(href=`/${language}/team/${m.id}`) Edit
+
+```
