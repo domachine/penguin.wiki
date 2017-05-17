@@ -12,7 +12,7 @@ For this example we assume, the object is called `team`.
 
 Before we start: We will save the objects not only as objects but will also create a global field that contains an array with the objects. This means, we save the data redundant.
 
-So first make sure the field `teamMembers` is global:
+So first make sure the field `teamMembers` is global. Edit this in the `package.json`:
 ```json
 {
   ...
