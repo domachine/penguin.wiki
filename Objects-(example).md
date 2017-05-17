@@ -4,7 +4,7 @@ Including 4 key components:
 * Button to add an object
 * Button to save an object
 * Button to delete an object
-* List rendering the all objects
+* List rendering all objects
 
 For this example we assume, the object is called `team`.
 
@@ -150,7 +150,7 @@ export function render( ctx, props ) { return { replace: '' } }
 2. In addition to the default save button, here we use a callback `ctx.destroy()`.
 3. We redirect to the team page.
 
-## List rendering the all objects
+## List rendering all objects
 
 Now we can write a component that renders a list with all existing team members.
 For this case it comes in handy, that we can write components in other languages than JS. Here we use pug.
