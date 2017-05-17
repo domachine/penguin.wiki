@@ -44,6 +44,7 @@ export function mount ( ctx, props, el ) {
 
 export function render () { return { replace: '' } }
 ```
+
 1. We use slugify (don't forget to `npm i -S slugify`).
 2. We ask for a name. We create a slug out of the name. We relocate to a website using the current language, "team" and the slug.
 3. Remember, if you access an object website and the object does not exist, it will be created.
@@ -100,8 +101,8 @@ function saveGloabl ( ctx, props, el ) {
 }
 
 export function render ( ctx, props ) { return { replace: '' } }
+```
 
-```javascript
 1. We use lodash (don't forget to `npm i -S lodash`).
 2. In addition to the default save button, here we also call `saveGloabl()`.
 3. We get the fields from the store.
