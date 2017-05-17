@@ -1,0 +1,111 @@
+You want to show a list of your objects on a normal page? This shows one possible workflow with objects. 
+
+Including 4 key components:
+* Button to add an object
+* Button to save an object
+* Button to delete an object
+* List rendering the all objects
+
+For this example we assume, the object is called `team`.
+
+## Preconfig
+
+Before we start: We will save the objects not only as objects but will also create a global field that contains an array with the objects.
+
+So first make sure the field `teamMembers` is global:
+```json
+{
+  ...
+  "penguin": {
+    ...
+    "globals": [
+      "teamMembers"
+    ]
+  }
+}
+```
+
+## Button to add an object
+
+```
+// components/team_add_button.js
+import slugify from 'slugify'
+
+export function mount ( ctx, props, el ) {
+  function relocate ( slug ) {
+    window.location.href = `/${ctx.language}/team/${slug}`
+  }
+
+  el.addEventListener( 'click', () => {
+    const id = prompt( "Name of the team member?" )
+    relocate( slugify( id ) )
+  })
+}
+
+export function render () { return { replace: '' } }
+```
+1. We use slugify (don't forget to `npm i -S slugify`).
+2. We ask for a name. We create a slug out of the name. We relocate to a website using the current language, "team" and the slug.
+3. Remember, if you access an object website and the object does not exist, it will be created.
+4. It might be a good idea to check, weather the object does already exist. Here we don't do that.
+5. In the render function we delete the button. So it won't exist in our production code and the mount code will not be included.
+
+## Button to save an object
+
+On the object page, we change the normal save button with this save button.
+
+```
+import find from 'lodash/fp/find'
+import { update } from 'penguin.js'
+
+export function mount (ctx, props, el) {
+  el.addEventListener("click", e => {
+    e.preventDefault()
+    saveGloabl(ctx, props, el)
+    ctx.save()
+  })
+}
+
+function saveGloabl ( ctx, props, el ) {
+
+  const id = window.location.pathname.split( '/' )[ 3 ]
+
+  const { store } = ctx
+  const { fields } = store.getState()
+  // same as: const fields = ctx.store.getState().fields
+
+  const teamMembers = fields.teamMembers || []
+
+  const image = fields.image
+  const name = fields.name
+  const content = fields.content
+  const url = fields.url
+
+  const teamMember = find( { id }, teamMembers )
+  const newTeamMembers = (
+    teamMember == null
+      ? [ ...teamMembers, { id, image, name, content, url } ]
+      : (
+        teamMembers.map(
+          m => (
+            m.id === id
+              ? { id, image, name, content, url }
+              : m
+          )
+        )
+      )
+  )
+
+  store.dispatch( update( { teamMembers: newTeamMembers } ) )
+}
+
+export function render ( ctx, props ) { return { replace: '' } }
+
+```
+1. We use lodash (don't forget to `npm i -S lodash`).
+2. In addition to the default save button, here we also call `saveGloabl()`.
+3. We get the fields from the store.
+4. `teamMembers` is a global field. If it does not exist yet, we initialize it with an empty array.
+5. `image`, `name`, `content` and `url` are our object fields (from the current object). The one every team member has.
+6. We check if the id exists in the `teamMember` field. If it does not exists yet, we add it to the array, otherwise we update the element.
+7. In the render function we delete the button. So it won't exist in our production code and the mount code will not be included.
