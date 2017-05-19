@@ -14,7 +14,7 @@ You can write your own transforms.
 
 ### [PUG Transform](https://www.npmjs.com/package/penguin-pug-transform)
 * Install it via `npm i -S penguin-pug-transform`.
-* Activate it in your pack and serve commands, using `-t [ pug-transform ]`.
+* Activate it in your pack and serve commands, using `-t [ penguin-pug-transform ]`.
 * Now you can create pug templates of the following filename scheme: components/<my-template>.pug
 [More info here](https://www.npmjs.com/package/penguin-pug-transform)
 
