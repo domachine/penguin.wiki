@@ -4,13 +4,6 @@ Penguin.js makes it easy to include your own middleware.
 
 Penguin.js excpects that the middleware exports a express middleware.
 
-**Notice:** If you include multiple middlewares, the order of the middlewares will be the same as the order of the arguments passed to penguin! Example: Let's say you have two middlewares that you include like that:
-```
-penguin run --middleware [ ./custom ] --middleware [ penguin-passwordless ...]
-```
-
-
-
 ```
 //custom.js
 'use strict'
@@ -29,3 +22,17 @@ module.exports = () => {
   return router
 }
 ```
+
+**Notice:** If you include multiple middlewares, the order of the middlewares will be the same as the order of the arguments passed to penguin! 
+
+Example 1: Let's say you have two middlewares that you include like that:
+```
+penguin run --middleware [ ./custom ] --middleware [ penguin-passwordless ...]
+```
+Here the middleware in custom will be included and accessed before the authentication happens. Meaning, it will be publicly accessible.
+
+Example 2: 
+```
+penguin run --middleware [ penguin-passwordless ...]  --middleware [ ./custom ]
+```
+Here the authentication will happen before. Meaning, to access custom, you have to authenticate first.
