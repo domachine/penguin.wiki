@@ -3,6 +3,9 @@
   * Should return a string or an object that must contain on or more of the following properties:
     * `replace` - A string as value that is used to replace the `outerHTML` of the html element
     * `attrs` - An object which gets merged into the attributes of the html element
+    * Example cases:
+      * Don't show element in the rendered HTML: `return { replace: ''}`
+      * Don't change element in rendered HTML: `return { attrs: ''}`
 
 * `mount(ctx, props, el)`
   * Called on the client
