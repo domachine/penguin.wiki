@@ -5,7 +5,7 @@
     * `attrs` - An object which gets merged into the attributes of the html element
     * Example cases:
       * Don't show element in the rendered HTML: `return { replace: ''}`
-      * Don't change element in rendered HTML: `return { attrs: ''}`
+      * Don't change element in rendered HTML: `return { attrs: {}}`
 
 * `mount(ctx, props, el)`
   * Called on the client
