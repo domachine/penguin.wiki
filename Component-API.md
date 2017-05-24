@@ -20,7 +20,7 @@
 * `ctx`
   Provides information and actions on the current page/object.
   * `save([callback])` - Saves the page/object
-  * `publish([callback])` - Publishes the page/object
+  * `publish([callback])` - Publishes the whole project (all pages/objects)
   * `destroy([callback])` - Destroy the object (only valid for objects)
   * `store` - The redux store
   * `language` - The current language
