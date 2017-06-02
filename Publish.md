@@ -9,6 +9,8 @@ There are three main components when it comes to publishing.
 2) The publish driver 
 3) The CDN you deploy to
 
+4) Show progress indicator and success messages during deploy
+
 ## 1. Publish button
 
 The context of a component has the publish function `ctx.publish()`. Calling this function will trigger a build.
@@ -53,6 +55,29 @@ Example for GitHub:
 - Push to the branch `gh-pages` (default for GH-Pages). Make sure to create the branch first.
 - To make your website available using a custom domain, you will need a CNAME in the root directory in GitHub. In penguin.js you can add a file `files/CNAME` for this case. Files in `files/` will be on root level in the build.
 - Set a CNAME in your DNS to <username>.github.io
+
+## 4. Messages during publishing
+
+### Publishing indicator
+
+To show a publishing indicator you can subscribe to the store.
+
+`ctx.store.getState().isPublishing` is `true` while penguin.js is deploying.
+
+[Styled example](https://gist.github.com/pA1nD/772e474322699e3cabe8ef0a55f02367)
+
+Don't forget to mount the component: `div(data-component='PublishingIndicator')`
+
+
+### Sucess message:
+
+[Find an example here](https://gist.github.com/pA1nD/8ede8f2bd6d6a17a8873dbfad0e97e2d)
+
+Usage:
+```pug
+div(style='position: fixed; top: 10px; right: 10px; display:none; background-color: white; z-index: 99999; padding: 25px; color: green;' data-component='PublishedIndicator' data-props='{"timeout":3500}')
+  strong Successfully published. Penguin!
+```
 
 ## FAQ
 
