@@ -71,7 +71,8 @@ Don't forget to mount the component: `div(data-component='PublishingIndicator')`
 
 ### Sucess message:
 
-[Find an example here](https://gist.github.com/pA1nD/8ede8f2bd6d6a17a8873dbfad0e97e2d)
+[Use the component penguin-published-indicator](https://www.npmjs.com/package/penguin-published-indicator)
+[Or find an example here](https://gist.github.com/pA1nD/8ede8f2bd6d6a17a8873dbfad0e97e2d)
 
 Usage:
 ```pug
