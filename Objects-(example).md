@@ -55,63 +55,13 @@ export function render () { return { replace: '' } }
 
 On the object page, we change the normal save button with this save button.
 
-```javascript
-import find from 'lodash/fp/find'
-import { update } from 'penguin.js'
+You can use [this component](https://www.npmjs.com/package/penguin-object-save) or build one yourself.
 
-export function mount (ctx, props, el) {
-  el.addEventListener("click", e => {
-    e.preventDefault()
-    saveGloabl(ctx, props, el)
-    ctx.save()
-  })
-}
+The component needs a `field` and a `keys` property.
 
-function saveGloabl ( ctx, props, el ) {
+Field: The field that contains an array with all the objects. Don't forget to add this fieldname to the package.json as a global field.
 
-  const id = window.location.pathname.split( '/' )[ 3 ]
-
-  const { store } = ctx
-  const { fields } = store.getState()
-  // same as: const fields = ctx.store.getState().fields
-
-  const teamMembers = fields.teamMembers || []
-
-  const image = fields.image
-  const name = fields.name
-  const content = fields.content
-  const url = fields.url
-
-  const teamMember = find( { id }, teamMembers )
-  const newTeamMembers = (
-    teamMember == null
-      ? [ ...teamMembers, { id, image, name, content, url } ]
-      : (
-        teamMembers.map(
-          m => (
-            m.id === id
-              ? { id, image, name, content, url }
-              : m
-          )
-        )
-      )
-  )
-
-  store.dispatch( update( { teamMembers: newTeamMembers } ) )
-}
-
-export function render ( ctx, props ) { return { replace: '' } }
-```
-
-1. We use lodash (don't forget to `npm i -S lodash`).
-2. In addition to the default save button, here we also call `saveGloabl()`.
-3. We get the fields from the store.
-4. `teamMembers` is a global field. If it does not exist yet, we initialize it with an empty array.
-5. `image`, `name`, `content` and `url` are our object fields (from the current object). The one every team member has.
-6. We check if the id exists in the `teamMember` field. If it does not exists yet, we add it to the array, otherwise we update the element. The updated array is `newTeamMembers`.
-7. We dispatch an update function on the store. `fields.teamMembers` is overwritten with the updated array `newTeamMembers`.
-8. `ctx.save()` will now save the current data twice. Once in the object and once in the global field `teamMembers`.
-9. In the render function we delete the button. So it won't exist in our production code and the mount code will not be included.
+Keys: Takes an array with the names of the object fields (from the current object). E.g. `["image", "name", "content", "url"]`... asuming each object has an image, name, content and url.
 
 ## Button to delete an object
 
