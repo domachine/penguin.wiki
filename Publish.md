@@ -51,10 +51,11 @@ The publish driver will push the contents to the CDN. Make sure to configure the
 
 Example for GitHub:
 - [Find more information about GH-Pages here.](https://help.github.com/categories/github-pages-basics/)
-- Either use the repo URL containing your API key in `$GIT_REPO` or add a deployment key as described [in this article](https://github.com/domachine/penguin/wiki/Deployment-(Heroku-and-Github-pages)).
+- Use the repo URL containing your API key in `$GIT_REPO`.
+- `GIT_REPO` is an URL like: `https://TOKEN@github.com/user/website-reponame.git`. It is used to push the rendered website to Github. [Find more info](https://github.com/blog/1509-personal-api-tokens) about Github tokens. [Generate a new token here](https://github.com/settings/tokens) and make sure to give "Full control of private repositories" (Checkbox: Repo).
 - Push to the branch `gh-pages` (default for GH-Pages). Make sure to create the branch first.
 - To make your website available using a custom domain, you will need a CNAME in the root directory in GitHub. In penguin.js you can add a file `files/CNAME` for this case. Files in `files/` will be on root level in the build.
-- Set a CNAME in your DNS to <username>.github.io
+- Set a CNAME in your DNS to *username*.github.io
 
 ## 4. Messages during publishing
 
