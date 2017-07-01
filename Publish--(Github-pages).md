@@ -1,4 +1,4 @@
-A typical penguin.js setup has two servers in production: The CMS Server and the CDN Server. [After setting up a production environment with penguin.js](https://github.com/domachine/penguin/wiki/Deployment-(Heroku-and-Github-pages)) you might wonder, how to publish your website.
+A typical penguin.js setup has two servers in production: The CMS Server and the CDN Server. [After setting up a production environment with penguin.js](https://github.com/domachine/penguin/wiki/Deployment-(Heroku)) you might wonder, how to publish your website.
 
 Publishing a website works always follows this process:
 Trigger Build > Create Build > Send Build to a CDN.
