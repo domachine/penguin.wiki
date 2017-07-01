@@ -1,6 +1,6 @@
 A typical penguin.js setup has two servers in production: The CMS Server and the CDN Server.
 
-This article covers, how to setup the CMS Server using Heroku. Information about the CDN Server resides [in this document](https://github.com/domachine/penguin/wiki/Publish).
+This article covers, how to setup the CMS Server using Heroku. Information about the CDN Server resides [in this document](https://github.com/domachine/penguin/wiki/Publish--(Github-pages)).
 
 ## 1. Prepare your project
 
@@ -60,7 +60,7 @@ Add a user that is allowed to login.
 * List users that are allowed to login: `heroku run bash -c 'node_modules/.bin/penguin-passwordless list_users --pg-url $DATABASE_URL'`
 
 ## 4. Publish to Github pages
-Information about setting up Github pages [resides in this document](https://github.com/domachine/penguin/wiki/Publish).
+Information about setting up Github pages [resides in this document](https://github.com/domachine/penguin/wiki/Publish--(Github-pages)).
 
 
 ## FAQ
