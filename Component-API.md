@@ -1,3 +1,11 @@
+This article will introduce you to components. Component are central in penguin.js. It's the only place where you can handle dynamic data.
+
+A component is a JS file that lives in `./components`. There is a naming convention: `simpletext_editor.js` will be exported with the component name "SimpletextEditor".
+
+Usage of components: You can mount components on HTML elements. Mount a component by adding a data attribute `data-component`. E.g. `<p data-component="SimpletextEditor">FooBar</p>`.
+
+The very basic structure of a component is explained below. It is important, that every component exports two functions - a `render` and a `mount` function.
+
 * `render(ctx, props)`
   * Called on the server
   * **Should return a string or an object:**
